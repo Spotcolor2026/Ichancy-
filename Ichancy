@@ -1,0 +1,15 @@
+/* eslint-disable no-console */
+const TelegramBot = require("node-telegram-bot-api");
+
+const token = process.env.TELEGRAM_BOT_TOKEN;
+if (!token) {
+  throw new Error("Missing TELEGRAM_BOT_TOKEN env var");
+}
+
+const bot = new TelegramBot(token, { polling: true });
+
+const DEFAULTS = {
+  // عتبات محافظة جدًا
+  minConfidenceLabel: 0.68,
+  minValueEdge: 0.06, // فرق نسبي بسيط
+  markets: ["under_3_5", "under_2_5", "dc_1x", "
